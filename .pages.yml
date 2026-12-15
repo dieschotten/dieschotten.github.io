@@ -21,7 +21,7 @@ content:
           values:
             - { value: games, label: Classic Highland Games }
             - { value: sonstiges, label: Sonstiges }
-      - { name: datum, label: Datum, type: date, options: { format: yyyy-MM-dd }, description: "Leer lassen, solange der Tag noch nicht feststeht." }
+      - { name: datum, label: Datum, type: date, options: { format: yyyy-MM-dd }, description: "Steht der Tag noch nicht fest, „Text statt Datum“ ausfüllen – dann wird das Datum ignoriert. Sobald der Tag feststeht: Datum wählen und den Text löschen." }
       - { name: datum_text, label: Text statt Datum, type: string, description: "z. B. „September 2027, Datum folgt“" }
       - { name: ort, label: Ort, type: string }
       - { name: anmeldung, label: Anmelde-Knopf zeigen, type: boolean }
@@ -45,7 +45,7 @@ content:
             - { value: winter, label: Winter Highland Games }
       - { name: jahr, label: Jahr, type: number, required: true }
       - { name: nummer, label: Nummer der Games, type: number }
-      - { name: datum, label: Datum, type: date, options: { format: yyyy-MM-dd } }
+      - { name: datum, label: Datum, type: date, options: { format: yyyy-MM-dd }, description: "Wird nur angezeigt, wenn es im selben Jahr wie die Games liegt." }
       - { name: ort, label: Ort, type: string, default: Gasthof Oitzl }
       - { name: quelle, label: Herkunft, type: string, hidden: true }
       - { name: sieger, label: Siegerteam, type: string }
