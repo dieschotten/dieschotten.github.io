@@ -1,0 +1,64 @@
+---
+layout: layouts/base.njk
+bodyClass: start
+---
+<section class="block gedenken" aria-label="In memoriam">
+  <img src="/images/mitglieder/mothe.jpg" alt="Matthias „Mothe“ Rettl" width="120" height="120">
+  <div>
+    <p class="gedenken-name">In memoriam Matthias „Mothe“ Rettl</p>
+    <p>Präsident, Schriftführer, Highlander und fast 30 Jahre lang der Mann hinter diesen Seiten. Wir führen sie in seinem Stil weiter. Slàinte, Mothe!</p>
+  </div>
+</section>
+
+{%- set naechste = termine | kommende %}
+<section class="block" aria-labelledby="termine-titel">
+  <h2 id="termine-titel">Nächste Termine</h2>
+  {%- if naechste.length %}
+  <ul class="terminliste">
+    {%- for t in naechste.slice(0, 2) %}
+    <li class="termin">
+      <p class="termin-datum">{% if t.datum %}{{ t.datum | datumLang }}{% else %}{{ t.datum_text }}{% endif %}</p>
+      <div class="termin-info">
+        <h3>{{ t.titel }}</h3>
+        <p class="termin-ort">{{ t.ort }}</p>
+        {%- if t.anmeldung %}<p><a class="knopf" href="/kontakt/?anliegen={{ t.art }}">Anmelden</a></p>{% endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p><a href="/termine/">Alle Details zu den Terminen</a></p>
+  {%- else %}
+  <p>Die nächsten Termine stehen noch nicht fest. Schau bald wieder vorbei oder schreib uns an <a href="mailto:{{ verein.email }}">{{ verein.email }}</a>.</p>
+  {%- endif %}
+</section>
+
+<section class="block wir" aria-labelledby="wir-titel">
+  <div class="wir-text">
+    <h2 id="wir-titel">Die Originalen Kärntner Schotten</h2>
+    <p>Im Spätherbst 1984 gründeten Thomas „Fetzn“ Rettl, Franz Zand, Hari „Nonno“ Graf und Harry Krischanz einen Verein, in dem sich jedes Vorstandsmitglied „Präsident“ nennen darf. Warum es ausgerechnet ein Schottenverein wurde, bleibt bis heute ein Rätsel.</p>
+    <p>Seit 1984 gibt es jedes Jahr ohne Ausnahme unsere Highland Games – seit 1992 beim Gasthof Oitzl in Neuhaus an der Gail. Klein und fein, mit mehr Spaß als Ernst.</p>
+    <p><a href="/verein/">Alles über den Verein</a></p>
+  </div>
+  <img class="wir-wappen" src="/assets/img/wappen-400.png" alt="Vereinswappen: Distel im Gürtel, Wahlspruch Sapientia pro Carinthia, est. 1984" width="287" height="400" loading="lazy">
+</section>
+
+{%- set letzte = collections.nachlesen.slice(0, 6) %}
+{%- if letzte.length %}
+<section class="block" aria-labelledby="sieger-titel">
+  <h2 id="sieger-titel">Highlander of the Year</h2>
+  <table class="siegerliste">
+    <caption class="sr">Siegerteams der letzten Games</caption>
+    <thead><tr><th scope="col">Jahr</th><th scope="col">Games</th><th scope="col">Siegerteam</th></tr></thead>
+    <tbody>
+      {%- for n in letzte %}
+      <tr>
+        <td>{{ n.data.jahr }}</td>
+        <td><a href="{{ n.url }}">{{ n.data.titel }}</a></td>
+        <td>{{ n.data.sieger or "–" }}</td>
+      </tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  <p><a href="/nachlese/">Alle Nachlesen seit 2001</a></p>
+</section>
+{%- endif %}

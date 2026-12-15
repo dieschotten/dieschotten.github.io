@@ -1,0 +1,57 @@
+---
+layout: layouts/base.njk
+title: Kontakt und Anmeldung
+permalink: /kontakt/
+---
+<article class="seite">
+  <header class="seite-kopf">
+    <h1>Kontakt und Anmeldung</h1>
+    <p class="untertitel">Fragen, Anmeldung zu den Games oder Interesse am Verein – schreib uns.</p>
+  </header>
+  <div class="text">
+    {%- if verein.web3forms_key %}
+    <form class="formular" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="{{ verein.web3forms_key }}">
+      <input type="hidden" name="subject" value="Nachricht über dieschotten.com">
+      <input type="hidden" name="from_name" value="dieschotten.com">
+      <input type="hidden" name="redirect" value="https://dieschotten.com/danke/">
+      <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <label for="anliegen">Worum geht es?</label>
+      <select id="anliegen" name="Anliegen" required>
+        <option value="Anmeldung Classic Highland Games" data-key="games">Anmeldung zu den Classic Highland Games</option>
+        <option value="Frage oder Nachricht" data-key="frage" selected>Frage oder Nachricht</option>
+      </select>
+
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required>
+
+      <label for="spitzname">Spitzname <span class="optional">(freiwillig)</span></label>
+      <input id="spitzname" name="Spitzname" type="text">
+
+      <label for="email">E-Mail-Adresse</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+
+      <label for="nachricht">Nachricht</label>
+      <textarea id="nachricht" name="message" rows="6" required></textarea>
+
+      <p class="einwilligung">
+        <input id="ok" name="Datenschutz" type="checkbox" value="zugestimmt" required>
+        <label for="ok">Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Nachricht verwendet werden. Details in der <a href="/datenschutz/">Datenschutzerklärung</a>.</label>
+      </p>
+      <button class="knopf" type="submit">Nachricht senden</button>
+    </form>
+    <script>
+      (function () {
+        var k = new URLSearchParams(location.search).get('anliegen');
+        if (!k) return;
+        var o = document.querySelector('#anliegen option[data-key="' + k + '"]');
+        if (o) o.selected = true;
+      })();
+    </script>
+    {%- else %}
+    <p>Schreib uns einfach eine E-Mail an <a href="mailto:{{ verein.email }}">{{ verein.email }}</a>. Für die Anmeldung zu den Games reichen Name, Spitzname und die Games, bei denen du mitmachen willst.</p>
+    {%- endif %}
+    <p>Oder direkt per E-Mail: <a href="mailto:{{ verein.email }}">{{ verein.email }}</a></p>
+  </div>
+</article>

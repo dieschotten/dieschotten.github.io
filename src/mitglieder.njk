@@ -1,0 +1,31 @@
+---
+layout: layouts/base.njk
+title: Mitglieder
+permalink: /mitglieder/
+---
+{%- macro person(m) %}
+<li class="person{% if m.verstorben %} person-verstorben{% endif %}">
+  {%- if m.foto %}<img src="{{ m.foto }}" alt="{{ m.spitzname }}" loading="lazy">{% else %}<span class="person-initial" aria-hidden="true">{{ m.spitzname | first }}</span>{% endif %}
+  <h3>{{ m.spitzname }}{% if m.verstorben %} <span class="kreuz">✝ {{ m.verstorben }}</span>{% endif %}</h3>
+  <p class="person-name">{{ m.name }}{% if m.gruender %}, Gründer{% endif %}</p>
+  <ul class="person-rollen">{% for r in m.rollen %}<li>{{ r }}</li>{% endfor %}</ul>
+</li>
+{%- endmacro %}
+<article class="seite">
+  <header class="seite-kopf">
+    <h1>Mitglieder</h1>
+    <p class="untertitel">Members of the Scots</p>
+  </header>
+  <section aria-labelledby="praesidenten">
+    <h2 id="praesidenten" class="abschnitt">The Presidents</h2>
+    <ul class="personen">
+      {%- for m in mitglieder.vorstand %}{{ person(m) }}{% endfor %}
+    </ul>
+  </section>
+  <section aria-labelledby="members">
+    <h2 id="members" class="abschnitt">The Members</h2>
+    <ul class="personen">
+      {%- for m in mitglieder.mitglieder %}{{ person(m) }}{% endfor %}
+    </ul>
+  </section>
+</article>

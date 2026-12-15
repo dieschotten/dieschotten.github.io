@@ -1,0 +1,39 @@
+---
+layout: layouts/base.njk
+title: Videos
+permalink: /videos/
+---
+<article class="seite">
+  <header class="seite-kopf">
+    <h1>Videos</h1>
+    <p class="untertitel">Impressionen aus dem Archiv</p>
+  </header>
+  <ul class="videos">
+    {%- for v in videos %}
+    <li class="video">
+      {%- if v.datei %}
+      <video controls preload="none" src="/assets/video/{{ v.datei }}"></video>
+      {%- elif v.youtube %}
+      <div class="yt" data-id="{{ v.youtube }}">
+        <button type="button" class="yt-knopf">Video von YouTube laden</button>
+        <p class="yt-hinweis">Beim Abspielen werden Daten an YouTube (Google) übertragen. <a href="/datenschutz/">Mehr dazu</a></p>
+      </div>
+      {%- endif %}
+      <h2>{{ v.titel }}</h2>
+      <p>{{ v.ort }}</p>
+    </li>
+    {%- endfor %}
+  </ul>
+</article>
+<script>
+  document.querySelectorAll('.yt').forEach(function (box) {
+    box.querySelector('.yt-knopf').addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.id + '?autoplay=1';
+      f.title = 'YouTube-Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      f.allowFullscreen = true;
+      box.replaceChildren(f);
+    });
+  });
+</script>

@@ -1,0 +1,186 @@
+# Pages CMS – Bearbeitungsoberfläche für die Website (https://app.pagescms.org)
+# Hier steht, was im Browser bearbeitet werden kann. Änderungen werden automatisch veröffentlicht.
+
+media:
+  input: src/images/uploads
+  output: /images/uploads
+  categories: [image]
+
+content:
+  - name: termine
+    label: Termine
+    type: file
+    path: src/_data/termine.yml
+    list: true
+    fields:
+      - { name: titel, label: Titel, type: string, required: true }
+      - name: art
+        label: Art
+        type: select
+        options:
+          values:
+            - { value: games, label: Classic Highland Games }
+            - { value: sonstiges, label: Sonstiges }
+      - { name: datum, label: Datum, type: date, options: { format: yyyy-MM-dd }, description: "Leer lassen, solange der Tag noch nicht feststeht." }
+      - { name: datum_text, label: Text statt Datum, type: string, description: "z. B. „September 2027, Datum folgt“" }
+      - { name: ort, label: Ort, type: string }
+      - { name: anmeldung, label: Anmelde-Knopf zeigen, type: boolean }
+      - { name: text, label: Beschreibung, type: text }
+
+  - name: nachlese
+    label: Nachlese
+    type: collection
+    path: src/hg
+    filename: "{fields.jahr}-{fields.art}.md"
+    fields:
+      - { name: titel, label: Titel, type: string, required: true, description: "z. B. „44. Classic Highland Games“" }
+      - { name: untertitel_zusatz, label: Beiname, type: string, description: "z. B. „Mothe-Gedächtnis-Games“ (freiwillig)" }
+      - name: art
+        label: Art
+        type: select
+        default: classic
+        options:
+          values:
+            - { value: classic, label: Classic Highland Games (Sommer) }
+            - { value: winter, label: Winter Highland Games }
+      - { name: jahr, label: Jahr, type: number, required: true }
+      - { name: nummer, label: Nummer der Games, type: number }
+      - { name: datum, label: Datum, type: date, options: { format: yyyy-MM-dd } }
+      - { name: ort, label: Ort, type: string, default: Gasthof Oitzl }
+      - { name: quelle, label: Herkunft, type: string, hidden: true }
+      - { name: sieger, label: Siegerteam, type: string }
+      - name: spalten
+        label: Bewerbe (Spalten der Ergebnistabelle)
+        type: string
+        list: true
+        default: [Homma, Bier, Stan, Seil, Eier, Bam]
+      - name: ergebnisse
+        label: Ergebnisse
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{platz}. {team} ({punkte} Punkte)" } }
+        fields:
+          - { name: platz, label: Platz, type: number }
+          - { name: team, label: Team, type: string }
+          - { name: punkte, label: Punkte gesamt, type: string }
+          - { name: wertungen, label: Punkte je Bewerb (in der Reihenfolge der Spalten), type: string, list: true }
+      - name: fotos
+        label: Fotos
+        type: object
+        list: true
+        fields:
+          - { name: bild, label: Bild, type: image }
+          - { name: text, label: Bildtext, type: string }
+      - { name: body, label: Bericht, type: rich-text }
+
+  - name: mitglieder
+    label: Mitglieder
+    type: file
+    path: src/_data/mitglieder.yml
+    fields:
+      - name: vorstand
+        label: Vorstand (The Presidents)
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{spitzname}" } }
+        fields:
+          - { name: spitzname, label: Spitzname, type: string, required: true }
+          - { name: name, label: Name, type: string }
+          - { name: rollen, label: Funktionen, type: string, list: true }
+          - { name: gruender, label: Gründungsmitglied, type: boolean }
+          - { name: verstorben, label: Verstorben (Jahr), type: number }
+          - { name: foto, label: Foto, type: image }
+      - name: mitglieder
+        label: Mitglieder (The Members)
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{spitzname}" } }
+        fields:
+          - { name: spitzname, label: Spitzname, type: string, required: true }
+          - { name: name, label: Name, type: string }
+          - { name: rollen, label: Funktionen, type: string, list: true }
+          - { name: gruender, label: Gründungsmitglied, type: boolean }
+          - { name: verstorben, label: Verstorben (Jahr), type: number }
+          - { name: foto, label: Foto, type: image }
+
+  - name: videos
+    label: Videos
+    type: file
+    path: src/_data/videos.yml
+    list: true
+    fields:
+      - { name: titel, label: Titel, type: string }
+      - { name: ort, label: Anlass, type: string }
+      - { name: youtube, label: YouTube-Video-ID, type: string, description: "Der Teil nach watch?v= in der YouTube-Adresse" }
+      - { name: datei, label: Videodatei im Ordner src/assets/video, type: string }
+
+  - name: games
+    label: Highland Games (Eckdaten)
+    type: file
+    path: src/_data/games.yml
+    fields:
+      - { name: ort, label: Ort, type: string }
+      - { name: adresse, label: Adresse, type: string }
+      - { name: gegend, label: Gegend, type: string }
+      - { name: karte, label: Link zur Karte, type: string }
+      - { name: anfahrt, label: Anfahrt, type: text }
+      - { name: zimmer_telefon, label: Telefon für Zimmer, type: string }
+      - { name: wirt_web, label: Website des Wirts, type: string }
+      - { name: anmeldeschluss, label: Anmeldeschluss, type: string }
+      - { name: beginn, label: Beginn, type: string }
+      - { name: nenngeld, label: Nenngeld, type: string }
+      - { name: eintritt, label: Eintritt, type: string }
+      - name: bewerbe
+        label: Bewerbe
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{name}" } }
+        fields:
+          - { name: name, label: Name (kärntnerisch), type: string }
+          - { name: bild, label: Foto, type: image }
+          - { name: hochdeutsch, label: Name (hochdeutsch), type: string }
+          - { name: text, label: Beschreibung, type: text }
+
+  - name: verein
+    label: Vereinsdaten und Impressum
+    type: file
+    path: src/_data/verein.yml
+    fields:
+      - { name: name, label: Vereinsname kurz, type: string }
+      - { name: kurzname, label: Spitzname des Vereins, type: string }
+      - { name: vollname, label: Vollständiger Vereinsname, type: string }
+      - { name: gegruendet, label: Gründungsjahr, type: number }
+      - { name: motto, label: Wahlspruch, type: string }
+      - { name: zvr, label: ZVR-Zahl, type: string }
+      - { name: sitz, label: Sitz, type: string }
+      - { name: zweck, label: Vereinszweck, type: text }
+      - { name: adresse, label: Zustelladresse, type: string }
+      - { name: obmann, label: Obmann, type: string }
+      - { name: email, label: E-Mail-Adresse, type: string }
+      - { name: web3forms_key, label: Web3Forms-Schlüssel (Formular), type: string }
+      - name: partner
+        label: Partner und Unterstützer
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: url, label: Website, type: string }
+          - { name: logo, label: Logo, type: image }
+
+  - name: seite-verein
+    label: "Seite: Der Verein"
+    type: file
+    path: src/verein.md
+    fields:
+      - { name: title, label: Titel, type: string }
+      - { name: untertitel, label: Untertitel, type: string }
+      - { name: layout, type: string, hidden: true }
+      - { name: permalink, type: string, hidden: true }
+      - { name: body, label: Text, type: rich-text }
+
+  - name: seite-outfit
+    label: "Seite: Highland Outfit"
+    type: file
+    path: src/outfit.md
+    fields:
+      - { name: title, label: Titel, type: string }
+      - { name: untertitel, label: Untertitel, type: string }
+      - { name: layout, type: string, hidden: true }
+      - { name: permalink, type: string, hidden: true }
+      - { name: body, label: Text, type: rich-text }

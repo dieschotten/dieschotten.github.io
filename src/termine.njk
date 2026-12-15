@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+title: Termine
+permalink: /termine/
+---
+<article class="seite">
+  <header class="seite-kopf">
+    <h1>Termine</h1>
+    <p class="untertitel">Mehr Spaß, weniger Ernst!</p>
+  </header>
+  {%- set naechste = termine | kommende %}
+  {%- if naechste.length %}
+  <ol class="terminliste terminliste-lang">
+    {%- for t in naechste %}
+    <li class="termin">
+      <p class="termin-datum">
+        {%- if t.datum %}<span class="termin-tag">{{ t.datum | tag }}.</span> <span class="termin-monat">{{ t.datum | monat }} {{ t.datum | jahr }}</span>
+        {%- else %}<span class="termin-monat">{{ t.datum_text }}</span>{% endif -%}
+      </p>
+      <div class="termin-info">
+        <h2>{{ t.titel }}</h2>
+        <p class="termin-ort">{{ t.ort }}</p>
+        {%- if t.text %}<p>{{ t.text }}</p>{% endif %}
+        {%- if t.art == "games" %}<p><a href="/highland-games/">Bewerbe, Regeln, Anfahrt und Nenngeld</a></p>{% endif %}
+        {%- if t.anmeldung %}<p><a class="knopf" href="/kontakt/?anliegen={{ t.art }}">Anmelden</a></p>{% endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+  {%- else %}
+  <div class="text"><p>Die nächsten Termine stehen noch nicht fest. Schreib uns an <a href="mailto:{{ verein.email }}">{{ verein.email }}</a>, dann sagen wir dir Bescheid.</p></div>
+  {%- endif %}
+  <div class="text">
+    <p>Zuschauen ist bei allen Games frei. Was bei den letzten Games los war, steht in der <a href="/nachlese/">Nachlese</a>.</p>
+  </div>
+</article>

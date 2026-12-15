@@ -1,0 +1,29 @@
+# Vereinsdaten – werden in Kopfzeile, Fußzeile, Impressum und Kontakt verwendet.
+# Bearbeitung am einfachsten über Pages CMS ("Vereinsdaten").
+
+name: First Carinthian Highland Club
+kurzname: Die Kärntner Schotten
+vollname: First Carinthian Highland Club – Verein zur Pflege und Verbreitung schottischen Kulturgutes
+gegruendet: 1984
+motto: Sapientia pro Carinthia
+zvr: "332268476"
+sitz: Raum Villach-Land, Kärnten
+zweck: Förderung und Verbreitung schottischen Kulturgutes in Österreich, insbesondere in Kärnten (gemeinnützig, nicht auf Gewinn ausgerichtet)
+
+# OFFEN: Zustelladresse und Obmann nach der Vorstandswahl am 22.12.2026 eintragen
+adresse: ""
+obmann: ""
+
+email: info@dieschotten.com
+
+# Zugangsschlüssel für das Kontakt- und Anmeldeformular (kostenlos auf web3forms.com mit der Vereinsadresse anlegen)
+web3forms_key: ""
+
+# Partner und Unterstützer (Logos in der Fußzeile)
+partner:
+  - name: Rettl 1868 – Kilts & More
+    url: https://rettl.com
+    logo: /images/partner/rettl1868.jpg
+  - name: lichtgut – Bio-Kräuterhof in Rosegg
+    url: https://lichtgut.at
+    logo: /images/partner/lichtgut-banner-2023.png

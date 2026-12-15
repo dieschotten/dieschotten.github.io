@@ -1,0 +1,15 @@
+{
+  "name": "dieschotten-website",
+  "version": "1.0.0",
+  "description": "Website des First Carinthian Highland Club (dieschotten.com)",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "js-yaml": "^5.6.0"
+  },
+  "private": true,
+  "type": "module"
+}

@@ -1,0 +1,37 @@
+---
+layout: layouts/base.njk
+title: Impressum
+permalink: /impressum/
+---
+<article class="seite">
+  <header class="seite-kopf">
+    <h1>Impressum</h1>
+    <p class="untertitel">Angaben gemäß § 5 E-Commerce-Gesetz und Offenlegung gemäß § 25 Mediengesetz</p>
+  </header>
+  <div class="text">
+    <dl class="eckdaten">
+      <dt>Medieninhaber und Betreiber</dt>
+      <dd>{{ verein.vollname }}</dd>
+      <dt>Sitz</dt>
+      <dd>{{ verein.sitz }}</dd>
+      {%- if verein.adresse %}
+      <dt>Zustelladresse</dt>
+      <dd>{{ verein.adresse }}</dd>
+      {%- endif %}
+      <dt>ZVR-Zahl</dt>
+      <dd>{{ verein.zvr }}</dd>
+      {%- if verein.obmann %}
+      <dt>Vertreten durch</dt>
+      <dd>{{ verein.obmann }} (Obmann)</dd>
+      {%- endif %}
+      <dt>E-Mail</dt>
+      <dd><a href="mailto:{{ verein.email }}">{{ verein.email }}</a></dd>
+      <dt>Vereinszweck</dt>
+      <dd>{{ verein.zweck }}</dd>
+      <dt>Grundlegende Richtung</dt>
+      <dd>Information über den Verein, seine Mitglieder und Veranstaltungen, insbesondere die Carinthian Highland Games.</dd>
+    </dl>
+    <h2>Bilder und Texte</h2>
+    <p>Texte und Fotos stammen vom Verein und seinen Mitgliedern. Viele davon hat unser Präsident Matthias „Mothe“ Rettl über Jahrzehnte für die frühere Website gesammelt und geschrieben. Weiterverwendung nur nach Rücksprache.</p>
+  </div>
+</article>

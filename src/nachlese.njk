@@ -1,0 +1,23 @@
+---
+layout: layouts/base.njk
+title: Nachlese
+permalink: /nachlese/
+beschreibung: Berichte, Ergebnisse und Fotos von den Classic und Winter Highland Games der Kärntner Schotten.
+---
+<article class="seite">
+  <header class="seite-kopf">
+    <h1>Nachlese</h1>
+    <p class="untertitel">Berichte, Ergebnisse und Fotos von unseren Games</p>
+  </header>
+  <ol class="archiv" reversed>
+    {%- for n in collections.nachlesen %}
+    <li class="archiv-eintrag{% if n.data.art == 'winter' %} archiv-winter{% endif %}">
+      <a href="{{ n.url }}">
+        <span class="archiv-jahr">{{ n.data.jahr }}</span>
+        <span class="archiv-titel">{{ n.data.titel }}</span>
+        {%- if n.data.sieger %}<span class="archiv-sieger">{{ n.data.sieger }}</span>{% endif %}
+      </a>
+    </li>
+    {%- endfor %}
+  </ol>
+</article>

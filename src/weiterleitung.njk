@@ -1,0 +1,21 @@
+---
+pagination:
+  data: weiterleitungen
+  size: 1
+  alias: w
+permalink: "{{ w.von }}"
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Weiterleitung</title>
+  <meta http-equiv="refresh" content="0; url={{ w.nach | url }}">
+  <link rel="canonical" href="{{ w.nach | url }}">
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <p>Diese Seite ist umgezogen: <a href="{{ w.nach | url }}">weiter zur neuen Adresse</a>.</p>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} | {% endif %}{{ verein.kurzname }} – {{ verein.name }}</title>
+  <meta name="description" content="{{ beschreibung or 'Die Kärntner Schotten: der First Carinthian Highland Club veranstaltet seit 1984 jedes Jahr die originalen Kärntner Highland Games beim Gasthof Oitzl in Neuhaus an der Gail.' }}">
+  <link rel="icon" href="/assets/img/favicon.png">
+  <link rel="preload" href="/assets/fonts/galindo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jim-nightshade-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <meta property="og:title" content="{{ title or verein.kurzname }}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/img/wappen.png">
+</head>
+<body class="{{ bodyClass }}">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <img class="kopf-mankale kopf-links" src="/assets/klassisch/Scokotzl.gif" alt="" width="109" height="191">
+    <div class="kopf-mitte">
+      <p class="kopf-titel"><a href="/">The First Carinthian Highland Club</a></p>
+      <p class="kopf-est">Established {{ verein.gegruendet }}</p>
+      {%- if bodyClass == "start" %}
+      <h1 class="kopf-willkommen"><span>Willkommen auf den Seiten der</span> Originalen Kärntner Schotten</h1>
+      {%- endif %}
+      <nav class="tartan-nav" aria-label="Hauptnavigation">
+        <ul>
+          {%- set neueste = collections.nachlesen[0] %}
+          {%- for item in navigation %}
+          {%- if item.neueste %}{% set ziel = neueste.url %}{% set text = item.titel + " " + neueste.data.jahr %}{% else %}{% set ziel = item.url %}{% set text = item.titel %}{% endif %}
+          <li><a href="{{ ziel }}"{% if page.url == ziel %} aria-current="page"{% endif %}>{{ text }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+    </div>
+    <img class="kopf-mankale kopf-rechts" src="/assets/klassisch/Scokotzr.gif" alt="" width="109" height="191">
+  </header>
+  <img class="linie" src="/assets/klassisch/linie.gif" alt="" width="424" height="18">
+
+  <main id="inhalt">
+    {{ content | safe }}
+  </main>
+
+  <footer class="fuss">
+    {%- if verein.partner and verein.partner.length %}
+    <ul class="fuss-partner" aria-label="Partner und Unterstützer">
+      {%- for p in verein.partner %}
+      <li><a href="{{ p.url }}" rel="noopener"><img src="{{ p.logo }}" alt="{{ p.name }}" loading="lazy"></a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    <p class="fuss-links"><a href="/">Startseite</a> · <a href="/nachlese/">Alle Nachlesen</a> · <a href="/kontakt/">Kontakt</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p>
+    <p class="fuss-verein">{{ verein.name }}, gegründet {{ verein.gegruendet }}, ZVR-Zahl {{ verein.zvr }} · <a href="mailto:{{ verein.email }}">{{ verein.email }}</a></p>
+    <p class="fuss-mothe">Gestaltet nach der Website von Matthias „Mothe“ Rettl, 1997–2026</p>
+  </footer>
+</body>
+</html>

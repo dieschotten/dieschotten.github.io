@@ -1,0 +1,17 @@
+# Termine – neue Einträge oben anfügen. Vergangene Termine werden automatisch ausgeblendet.
+# datum leer lassen, solange es noch nicht feststeht; dann wird "datum_text" angezeigt.
+
+- titel: 44. Classic Highland Games
+  art: games
+  datum:
+  datum_text: September 2027, Datum folgt
+  ort: Gasthof Oitzl, Neuhaus an der Gail
+  anmeldung: true
+  text: Aus allen Anmeldungen werden Zweierteams gelost, die den ganzen Tag gemeinsam die sechs Bewerbe bestreiten. Mitmachen darf, wer den ganzen Tag einen Kilt trägt.
+
+- titel: 43. Classic Highland Games – Mothe-Gedächtnis-Games
+  art: games
+  datum: 2026-09-26
+  ort: Gasthof Oitzl, Neuhaus an der Gail
+  anmeldung: false
+  text: Wir gedenken unseres verstorbenen Freundes und Präsidenten Mothe.

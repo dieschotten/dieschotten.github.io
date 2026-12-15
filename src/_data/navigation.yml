@@ -1,0 +1,10 @@
+# Hauptmenü mit den Tartan-Knöpfen (Beschriftungen wie auf Mothes Website).
+# "neueste: true" zeigt automatisch auf die aktuellste Nachlese.
+- { titel: Alles über den Verein, url: /verein/ }
+- { titel: Die Mitglieder, url: /mitglieder/ }
+- { titel: Nächste Termine, url: /termine/ }
+- { titel: Highland Outfit, url: /outfit/ }
+- { titel: Highland Games, url: /highland-games/ }
+- { titel: "Highland Games", neueste: true }
+- { titel: Kontakt aufnehmen, url: /kontakt/ }
+- { titel: Spektakuläre Videos, url: /videos/ }

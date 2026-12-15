@@ -1,0 +1,12 @@
+---
+layout: layouts/base.njk
+---
+<article class="seite">
+  <header class="seite-kopf">
+    <h1>{{ title }}</h1>
+    {%- if untertitel %}<p class="untertitel">{{ untertitel }}</p>{% endif %}
+  </header>
+  <div class="text">
+    {{ content | safe }}
+  </div>
+</article>

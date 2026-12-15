@@ -1,0 +1,52 @@
+---
+layout: layouts/base.njk
+title: Highland Games
+permalink: /highland-games/
+beschreibung: Die Carinthian Highland Games des First Carinthian Highland Club – sechs Bewerbe, Zweierteams, Kilt-Pflicht. Seit 1984, seit 1992 beim Gasthof Oitzl.
+---
+<article class="seite">
+  <header class="seite-kopf">
+    <h1>Highland Games</h1>
+    <p class="untertitel">Original Carinthian Style – in Kärnten seit 1984</p>
+  </header>
+
+  <div class="text">
+    <p>Die Highland Games in Kärnten erheben keinen Anspruch auf Originalität, aber auf „Originellität“. Die Heavy Events aus Schottland eins zu eins zu übernehmen, geht schon aus körperlichen Gründen nicht. Also haben wir einige Bewerbe angepasst und andere einfach neu erfunden. Jedes Jahr kämpfen zwischen 15 und 40 Teilnehmerinnen und Teilnehmer um den Titel „Highlander of the Year“.</p>
+
+    <h2>So wird gespielt</h2>
+    <p>Anders als in Schottland tritt niemand allein an: Am Morgen werden aus allen Anmeldungen Zweierteams gelost, die den ganzen Tag zusammenbleiben. Nach jedem Bewerb bekommt jedes Team so viele Punkte, wie es Platzierung hat – die Ersten einen Punkt, die Zweiten zwei und so weiter. Am Ende gewinnt das Team mit den wenigsten Punkten.</p>
+  </div>
+
+  <ul class="bewerbe">
+    {%- for b in games.bewerbe %}
+    <li class="bewerb">
+      {%- if b.bild %}<img class="bewerb-bild" src="{{ b.bild }}" alt="{{ b.hochdeutsch }} bei unseren Games" loading="lazy">{% endif %}
+      <h3><span class="bewerb-name">{{ b.name }}</span> <span class="bewerb-hd">{{ b.hochdeutsch }}</span></h3>
+      <p>{{ b.text }}</p>
+    </li>
+    {%- endfor %}
+  </ul>
+
+  <div class="text">
+    <p>Wie es bei den echten Highland Games in Schottland zugeht, steht unter <a href="/highland-games/schottland/">Das schottische Original</a>.</p>
+
+    <h2>Wer mitmachen darf</h2>
+    <p>Jede Person ab 18 Jahren, Mandl oder Weibl, die von der Anmeldung bis zum Umfallen einen Kilt trägt. Der muss nicht aus feinstem Stirling-Tuch sein – Omas Rock reicht zur Not, Tischtücher zählen nicht. Dazu braucht es einen körperlich und geistig ausreichend intakten Zustand, denn einige Bewerbe gehen trotz Anpassung an heimische Gefilde an die Substanz. Der Verein und das Organisationskomitee haften nicht für entstandene Schäden.</p>
+    <p>Teilnehmerinnen bekommen auf Wunsch einen kürzeren, leichteren Baumstamm und dürfen beim Bierlezupfn mit einem kleinen Bier (0,33 l) antreten.</p>
+
+    <h2>Ablauf, Ort und Nenngeld</h2>
+    <dl class="eckdaten">
+      <dt>Wann</dt><dd>Einmal im Jahr, meist am Wochenende um den 20. September, bei jedem Wetter. Den genauen Tag findest du unter <a href="/termine/">Termine</a>.</dd>
+      <dt>Anmeldeschluss</dt><dd>{{ games.anmeldeschluss }} am Spieltag (letzter Check-in)</dd>
+      <dt>Beginn</dt><dd>{{ games.beginn }}</dd>
+      <dt>Wo</dt><dd>{{ games.ort }}, {{ games.adresse }} ({{ games.gegend }}). <a href="{{ games.karte }}" rel="noopener">Auf der Karte öffnen</a></dd>
+      <dt>Anfahrt</dt><dd>{{ games.anfahrt }} Wer sich verirrt, fragt einfach – jeder kennt dort die „Otti“.</dd>
+      <dt>Zimmer</dt><dd>Reservierung direkt beim Gasthof unter <a href="tel:{{ games.zimmer_telefon | replace(' ', '') }}">{{ games.zimmer_telefon }}</a></dd>
+      <dt>Nenngeld</dt><dd>{{ games.nenngeld }}</dd>
+      <dt>Zuschauen</dt><dd>{{ games.eintritt }}. Kinder sind willkommen, auch für die kleinen Highlander ist gesorgt.</dd>
+    </dl>
+    <p>Nach den Bewerben gibt es die Siegerehrung, das traditionelle Fußballmatch der Highlander und zum Abschluss die „Rippalan“ mit Krautsalat für alle, die mitgemacht haben.</p>
+    <p><a class="knopf" href="/kontakt/?anliegen=games">Zu den Games anmelden</a></p>
+
+  </div>
+</article>

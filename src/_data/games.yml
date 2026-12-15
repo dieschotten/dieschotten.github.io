@@ -1,0 +1,40 @@
+# Eckdaten der Classic Highland Games (Seite "Highland Games" und Startseite)
+
+ort: Gasthof Oitzl
+adresse: Neuhaus 1, 9587 Riegersdorf
+gegend: Neuhaus an der Gail, bei Villach
+karte: https://www.google.com/maps/search/?api=1&query=Gasthof+Oitzl+Neuhaus+1+9587+Riegersdorf
+anfahrt: Auf der Bundesstraße von Villach Richtung Arnoldstein vor der Abzweigung zum Wurzenpass rechts abbiegen. Nach etwa 2,5 km kommt der Gasthof Oitzl.
+zimmer_telefon: +43 4257 2133
+wirt_web: https://www.oitzl.at
+
+anmeldeschluss: "10:00 Uhr"
+beginn: "11:00 Uhr"
+nenngeld: 30 Euro pro Person – Bier fürs Bierlezupfn, Eier fürs Eiawixn und das Abschlussessen inklusive
+eintritt: Für Zuschauerinnen und Zuschauer frei
+
+bewerbe:
+  - name: Hommaschmeißn
+    bild: /images/bewerbe/homma.jpg
+    hochdeutsch: Hammerwerfen
+    text: Eine 7,3 kg schwere Eisenkugel an einer 120 cm langen Bambusstange – ein Mitbringsel aus Schottland – wird aus dem Stand so weit wie möglich geschleudert. Zwei Versuche pro Person, gewertet wird die Summe der weitesten Würfe beider Teammitglieder.
+  - name: Bierlezupfn
+    bild: /images/bewerbe/bier.jpg
+    hochdeutsch: Biertrinken
+    text: Zwei Versuche, ein eiskaltes Krügerl Villacher Bier (0,5 l) so schnell wie möglich zu leeren. Verschütten („Träntscheln“) oder Reste im Glas bringen Strafsekunden. Gewertet wird die Summe beider Zeiten aus der Verbesserung – der erste Durchgang ist nur zum Aufwärmen.
+  - name: Kugalelupfn
+    bild: /images/bewerbe/stan.jpg
+    hochdeutsch: Steinheben
+    text: Ein zig Kilogramm schweres Gewicht wird aus dem Stand rücklings über eine höhenverstellbare Latte geworfen. Wer eine Höhe reißt, scheidet aus. Gewertet wird die höchste gültige Höhe je Teammitglied.
+  - name: Strickziagn
+    bild: /images/bewerbe/seil.jpg
+    hochdeutsch: Seilziehen
+    text: Tug-o-War im K.-o.-Modus. Ist nach einer Minute kein Team über die Linie gezogen, gewinnt das Team, das mehr Seil erobert hat.
+  - name: Eiawixn
+    bild: /images/bewerbe/eier.jpg
+    hochdeutsch: Eierweitwurf
+    text: Die beiden im Team werfen sich ein rohes Ei über eine möglichst große Distanz zu. Gefangen wird mit bloßen Händen, das Ei muss ganz bleiben. Drei Versuche, gewertet wird die beste gültige Weite.
+  - name: Bamaschmeißn
+    bild: /images/bewerbe/bam.jpg
+    hochdeutsch: Baumstammwerfen
+    text: „Toss the Caber“ auf Kärntnerisch – unser Baum ist etwa 4 Meter lang und 40 kg schwer. Zwei Versuche, gemessen wird am Ende, das man beim Wurf in der Hand hielt. Überschlägt sich der Baum, wird es also weiter. Beim Aufnehmen darf der Partner helfen, beim Laufen und Werfen nicht.

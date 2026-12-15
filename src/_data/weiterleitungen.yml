@@ -1,0 +1,13 @@
+# Alte Adressen der früheren Website, damit Lesezeichen und Links weiter funktionieren.
+- { von: /default.htm, nach: / }
+- { von: /FCAbout.htm, nach: /verein/ }
+- { von: /fcabout.htm, nach: /verein/ }
+- { von: /FCSched.htm, nach: /termine/ }
+- { von: /fcsched.htm, nach: /termine/ }
+- { von: /highlandgames.htm, nach: /highland-games/ }
+- { von: /highlandgames1.htm, nach: /highland-games/ }
+- { von: /highlandgames2.htm, nach: /highland-games/schottland/ }
+- { von: /members/index.html, nach: /mitglieder/ }
+- { von: /members/default.htm, nach: /mitglieder/ }
+- { von: /video/index.html, nach: /videos/ }
+- { von: /outfit/default.htm, nach: /outfit/ }

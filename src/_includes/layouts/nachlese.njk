@@ -1,0 +1,59 @@
+---
+layout: layouts/base.njk
+---
+{%- set nb = collections.nachlesen | nachbarn(page.url) %}
+<article class="seite nachlese">
+  <header class="seite-kopf">
+    <p class="nachlese-art"><a href="/nachlese/">Nachlese</a></p>
+    <h1>{{ titel }}</h1>
+    {%- if untertitel_zusatz %}<p class="untertitel">{{ untertitel_zusatz }}</p>{% endif %}
+    {%- if datum %}<p class="nachlese-datum">{{ datum | datumLang }}{% if ort %}, {{ ort }}{% endif %}</p>{% endif %}
+  </header>
+
+  <div class="text">
+    {{ content | safe }}
+  </div>
+
+  {%- if sieger or (ergebnisse and ergebnisse.length) %}
+  <section class="ergebnis" aria-labelledby="ergebnis-titel">
+    <h2 id="ergebnis-titel">Ergebnis</h2>
+    {%- if sieger %}<p class="ergebnis-sieger"><span>Highlander of the Year {{ jahr }}</span> {{ sieger }}</p>{% endif %}
+    {%- if ergebnisse and ergebnisse.length %}
+    <div class="tabelle-rahmen" tabindex="0" role="region" aria-label="Ergebnistabelle {{ jahr }}">
+      <table class="ergebnistabelle">
+        <thead>
+          <tr>
+            <th scope="col">Platz</th><th scope="col">Team</th><th scope="col">Punkte</th>
+            {%- for s in (spalten or ["Homma", "Bier", "Stan", "Seil", "Eier", "Bam"]) %}<th scope="col">{{ s }}</th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {%- for r in ergebnisse %}
+          <tr>
+            <td>{{ r.platz }}.</td><th scope="row">{{ r.team }}</th><td class="summe">{{ r.punkte }}</td>
+            {%- for w in r.wertungen %}<td>{{ w }}</td>{% endfor %}
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="hinweis">Pro Bewerb gibt es so viele Punkte wie die Platzierung. Wer am Ende die wenigsten Punkte hat, gewinnt.</p>
+    {%- endif %}
+  </section>
+  {%- endif %}
+
+  {%- if fotos and fotos.length %}
+  <section class="fotos" aria-label="Fotos">
+    <ul>
+      {%- for f in fotos %}
+      <li><a href="{{ f.bild or f }}"><img src="{{ f.bild or f }}" alt="{{ f.text or ('Foto von den Games ' + jahr) }}" loading="lazy"></a>{% if f.text %}<span>{{ f.text }}</span>{% endif %}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  <nav class="blaettern" aria-label="Weitere Nachlesen">
+    {%- if nb.aelter %}<a rel="prev" href="{{ nb.aelter.url }}">Davor: {{ nb.aelter.data.titel }}</a>{% endif %}
+    {%- if nb.neuer %}<a rel="next" href="{{ nb.neuer.url }}">Danach: {{ nb.neuer.data.titel }}</a>{% endif %}
+  </nav>
+</article>
