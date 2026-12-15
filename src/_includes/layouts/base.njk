@@ -29,7 +29,7 @@
           {%- set neueste = collections.nachlesen[0] %}
           {%- for item in navigation %}
           {%- if item.neueste %}{% set ziel = neueste.url %}{% set text = item.titel + " " + neueste.data.jahr %}{% else %}{% set ziel = item.url %}{% set text = item.titel %}{% endif %}
-          <li><a href="{{ ziel }}"{% if page.url == ziel %} aria-current="page"{% endif %}>{{ text }}</a></li>
+          <li><a href="{{ ziel }}"{% if page.url == ziel or (ziel == "/nachlese/" and (page.url.startsWith("/hg") or page.url.startsWith("/wg"))) %} aria-current="page"{% endif %}>{{ text }}</a></li>
           {%- endfor %}
         </ul>
       </nav>
