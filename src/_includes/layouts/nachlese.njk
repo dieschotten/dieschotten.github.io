@@ -7,7 +7,7 @@ layout: layouts/base.njk
     <p class="nachlese-art"><a href="/nachlese/">Nachlese</a></p>
     <h1>{{ titel }}</h1>
     {%- if untertitel_zusatz %}<p class="untertitel">{{ untertitel_zusatz }}</p>{% endif %}
-    {%- if datum %}<p class="nachlese-datum">{{ datum | datumLang }}{% if ort %}, {{ ort }}{% endif %}</p>{% endif %}
+    {%- if datum and (datum | jahr) == jahr %}<p class="nachlese-datum">{{ datum | datumLang }}{% if ort %}, {{ ort }}{% endif %}</p>{% endif %}
   </header>
 
   <div class="text">
