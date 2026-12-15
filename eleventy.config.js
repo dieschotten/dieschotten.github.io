@@ -34,10 +34,13 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("jahr", (value) => { const d = toDate(value); return d ? d.getUTCFullYear() : ""; });
   eleventyConfig.addFilter("isoDatum", (value) => { const d = toDate(value); return d ? d.toISOString().slice(0, 10) : ""; });
 
-  // Termine: nur kommende (oder ohne festes Datum), nach Datum sortiert
+  // Termine: nur kommende (oder ohne festes Datum), nach Datum sortiert.
+  // Ist "datum_text" ausgefüllt, gilt der Termin als noch ohne festen Tag –
+  // Pages CMS setzt bei leerem Datumsfeld sonst automatisch das heutige Datum ein.
   eleventyConfig.addFilter("kommende", (termine) => {
     const heute = new Date(); heute.setUTCHours(0, 0, 0, 0);
     return (termine || [])
+      .map((t) => (t.datum_text ? { ...t, datum: null } : t))
       .filter((t) => t.sichtbar !== false)
       .filter((t) => { const d = toDate(t.datum); return !d || d >= heute; })
       .sort((a, b) => {
