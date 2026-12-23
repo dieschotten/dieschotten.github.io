@@ -49,6 +49,9 @@ export default function (eleventyConfig) {
       });
   });
 
+  // Termine einer Art, z. B. termine | kommende | nurArt("games")
+  eleventyConfig.addFilter("nurArt", (termine, art) => (termine || []).filter((t) => t.art === art));
+
   eleventyConfig.addFilter("istVergangen", (value) => {
     const d = toDate(value); if (!d) return false;
     const heute = new Date(); heute.setUTCHours(0, 0, 0, 0);
