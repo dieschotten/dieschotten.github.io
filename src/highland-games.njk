@@ -12,7 +12,7 @@ beschreibung: Die Carinthian Highland Games des First Carinthian Highland Club �
 
   <div class="text">
     <p>Die Highland Games in Kärnten erheben keinen Anspruch auf Originalität, aber auf „Originellität“. Die Heavy Events aus Schottland eins zu eins zu übernehmen, geht schon aus körperlichen Gründen nicht. Also haben wir einige Bewerbe angepasst und andere einfach neu erfunden. Jedes Jahr kämpfen zwischen 15 und 40 Teilnehmerinnen und Teilnehmer um den Titel „Highlander of the Year“.</p>
-    {%- set naechsteGames = termine | kommende | selectattr("art", "equalto", "games") %}
+    {%- set naechsteGames = termine | kommende | nurArt("games") %}
     {%- if naechsteGames.length %}{% set ng = naechsteGames[0] %}
     <p><strong>Nächste Games:</strong> {% if ng.datum %}{{ ng.datum | datumLang }}{% else %}{{ ng.datum_text }}{% endif %}. Alle Infos und die Anmeldung findest du unter <a href="/termine/">Nächste Termine</a>.</p>
     {%- else %}
