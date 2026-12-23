@@ -1,35 +1,39 @@
 # Mitglieder für die Seite "Mitglieder" (öffentlich!).
 # Nur Spitzname, Name und Vereinsfunktion – keine Adressen, Geburtsdaten oder Telefonnummern.
 # foto: Pfad zum Bild, z. B. /images/members/mothe.jpg (leer = Platzhalter)
-# OFFEN: Vorstand nach der Wahl am 22.12.2026 aktualisieren.
+# Vorstand laut Wahl bei der Generalversammlung am 22.12.2026.
 
 vorstand:
-  - spitzname: Mothe
-    foto: /images/mitglieder/mothe.jpg
-    name: Matthias Rettl
-    rollen: [Obmann seit 2024, Schriftführer 1995–2024]
-    verstorben: 2026
+  - spitzname: Boris
+    foto: /images/mitglieder/boris.jpg
+    name: Boris Mikula
+    rollen: [Obmann seit 2026, Schriftführer 2024–2026, Kassier-Stellvertreter 2008–2024]
   - spitzname: Frankla
     foto: /images/mitglieder/frankla.jpg
     name: Franc Legat
     rollen: [Obmann-Stellvertreter seit 2024, Schriftführer-Stellvertreter 2022–2024]
-  - spitzname: Boris
-    foto: /images/mitglieder/boris.jpg
-    name: Boris Mikula
-    rollen: [Schriftführer seit 2024, Kassier-Stellvertreter 2008–2024]
+  - spitzname: Schilli
+    foto: /images/mitglieder/schilli.jpg
+    name: Martin Schiller
+    rollen: [Schriftführer seit 2026, Schriftführer-Stellvertreter 2024–2026]
+  - spitzname: Tauze
+    foto: /images/mitglieder/tauze.jpg
+    name: Walter Taurer
+    rollen: [Schriftführer-Stellvertreter seit 2026, Rechnungsprüfer bis 2026]
   - spitzname: Harry
     foto: /images/mitglieder/harry.jpg
     name: Harry Krischanz
     rollen: [Gründungsmitglied, Kassier seit 2004]
     gruender: true
-  - spitzname: Schilli
-    foto: /images/mitglieder/schilli.jpg
-    name: Martin Schiller
-    rollen: [Schriftführer-Stellvertreter seit 2024]
   - spitzname: Kuste
     foto: /images/mitglieder/kuste.jpg
     name: Gerhard Kusternigg
     rollen: [Kassier-Stellvertreter seit 2024, Obmann-Stellvertreter 2004–2024]
+  - spitzname: Mothe
+    foto: /images/mitglieder/mothe.jpg
+    name: Matthias Rettl
+    rollen: [Ehrenpräsident auf Ewigkeit, Obmann 2024–2026, Schriftführer 1995–2024]
+    verstorben: 2026
   - spitzname: Nonno
     foto: /images/mitglieder/nonno.jpg
     name: Hari Graf
@@ -45,7 +49,7 @@ mitglieder:
   - { spitzname: Detlef, name: Detlef Löffler, rollen: [Ordentliches Mitglied], foto: /images/mitglieder/detlef.jpg }
   - { spitzname: Fetzn Tommale, name: Thomas Rettl, rollen: [Gründungsmitglied, Obmann 1984–1995], gruender: true, foto: /images/mitglieder/fetzn-tommale.jpg }
   - { spitzname: Günther, name: Günther Kleewein, rollen: [Ordentliches Mitglied, Schriftführer-Stellvertreter 1998–2004], foto: /images/mitglieder/gunther.jpg }
-  - { spitzname: Hammer, name: Werner „Pogo“ Pogoriutschnig, rollen: [Ordentliches Mitglied], foto: /images/mitglieder/hammer.jpg }
+  - { spitzname: Hammer, name: Werner „Pogo“ Pogoriutschnig, rollen: [Ordentliches Mitglied, Rechnungsprüfer seit 2026], foto: /images/mitglieder/hammer.jpg }
   - { spitzname: Hermann, name: Hermann Weigand, rollen: [Ordentliches Mitglied], foto: /images/mitglieder/hermann.jpg }
   - { spitzname: Hone, name: Hannes Steiner, rollen: [Ordentliches Mitglied], foto: /images/mitglieder/hone.jpg }
   - { spitzname: Marco, name: Marco „Matin“ Leurer, rollen: [Ordentliches Mitglied seit 2024], foto: /images/mitglieder/marco.jpg }
@@ -58,7 +62,6 @@ mitglieder:
   - { spitzname: Schmitzer, name: Markus Schmitzer, rollen: [Ordentliches Mitglied], foto: /images/mitglieder/schmitzer.jpg }
   - { spitzname: Siegi, name: Siegi Maierbrugger, rollen: [Ordentliches Mitglied], foto: /images/mitglieder/siegi.jpg }
   - { spitzname: Strutze, name: Andi Strimitzer, rollen: [Ordentliches Mitglied, Rechnungsprüfer], foto: /images/mitglieder/strutze.jpg }
-  - { spitzname: Tauze, name: Walter Taurer, rollen: [Ordentliches Mitglied, Rechnungsprüfer], foto: /images/mitglieder/tauze.jpg }
   - { spitzname: Udo, name: Udo Ebner, rollen: [Ordentliches Mitglied], foto: /images/mitglieder/udo.jpg }
   - { spitzname: Ulf, name: Ulf Moser, rollen: [Ordentliches Mitglied], foto: /images/mitglieder/ulf.jpg }
   - { spitzname: Zunte, name: Franz Zand, rollen: [Gründungsmitglied, Kassier-Stellvertreter bis 2004], gruender: true, foto: /images/mitglieder/zunte.jpg }
