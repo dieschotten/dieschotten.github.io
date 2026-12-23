@@ -1,6 +1,13 @@
 # Termine – neue Einträge oben anfügen. Vergangene Termine werden automatisch ausgeblendet.
 # datum leer lassen, solange es noch nicht feststeht; dann wird "datum_text" angezeigt.
 
+- titel: Burns Night is back!
+  art: sonstiges
+  datum: 2027-01-23
+  ort: In Planung – voraussichtlich Irish Pub am Villacher Hauptplatz (vormals Hofwirt)
+  anmeldung: false
+  text: "Wir feiern wieder eine Burns Night. Fetzn checkt gerade die Location. Da Bua bastelt wieder einen Haggis – danke dafür! Schilli organisiert einen Dudelsack-Spieler und Fetzn eine Lesung von Sir William."
+
 - titel: 44. Classic Highland Games
   art: games
   datum: 2027-09-18
